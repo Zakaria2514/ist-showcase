@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo film</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#1f2a44;--rgb:31,42,68;--bg:#070A14;--card:#0F1426;--card2:#151B33;--line:#232A47;--ink:#EEF1FA;--mut:#A3AACB;--dim:#6E7393;--gold:#FFC75A}
+*{margin:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:Inter,Cairo,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+[dir=rtl],.ar{font-family:Cairo,Inter,sans-serif}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,10,20,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;height:66px}
+nav img{height:36px;max-width:150px;object-fit:contain;background:#fff;border-radius:9px;padding:4px 9px}
+nav .x{color:var(--mut);font-size:14.5px}nav .x b{color:#fff}
+.badge{margin-left:auto;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;border:1px solid rgba(var(--rgb),.7);color:#fff;background:rgba(var(--rgb),.25);padding:6px 12px;border-radius:99px;white-space:nowrap}
+.hero{padding:56px 0 34px;background:radial-gradient(900px 520px at 15% 20%,rgba(var(--rgb),.32),transparent 70%),radial-gradient(700px 420px at 95% 0,rgba(127,178,255,.10),transparent 70%)}
+.kick{font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:var(--mut)}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.08;font-weight:300;letter-spacing:-.4px;margin:12px 0 10px}h1 b{font-weight:800}
+.lead{font-size:clamp(16px,2vw,19px);color:var(--mut);max-width:760px}
+.player{margin-top:30px;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.55);background:#000;aspect-ratio:16/9}
+.player video{width:100%;height:100%;display:block;background:#000}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:99px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.p{background:var(--brand);color:#fff;box-shadow:0 10px 30px rgba(var(--rgb),.4)}.btn.p:hover{filter:brightness(1.12)}
+.btn.s{background:transparent;color:#fff;border:1px solid #3A4270}.btn.s:hover{border-color:#fff}
+.meta{color:var(--dim);font-size:13.5px}
+section{padding:52px 0;border-top:1px solid #11162B}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:300;letter-spacing:-.3px;margin-bottom:6px}h2 b{font-weight:800}
+.sub{color:var(--mut);font-size:16.5px;max-width:760px}
+.acts{display:grid;gap:14px;margin-top:26px;counter-reset:a}
+.act{display:grid;grid-template-columns:54px 1fr;gap:16px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:20px}
+.act:before{counter-increment:a;content:counter(a);width:42px;height:42px;border-radius:12px;background:rgba(var(--rgb),.28);border:1px solid rgba(var(--rgb),.6);display:grid;place-items:center;font-weight:800;font-size:18px}
+.act h3{font-size:19px;margin-bottom:6px}
+.act .show{color:var(--mut);font-size:15px}
+.act .say{margin-top:10px;padding:12px 14px;border-left:3px solid var(--brand);background:rgba(255,255,255,.03);border-radius:0 10px 10px 0;font-size:15.5px;color:#DDE1F2}
+.act .say:before{content:"Say  ";color:var(--gold);font-weight:700;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+.act .say[dir=rtl]{border-left:0;border-right:3px solid var(--brand);border-radius:10px 0 0 10px}
+.act a.go{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:#fff;text-decoration:none;border-bottom:1px solid rgba(var(--rgb),.9)}
+.lines{margin-top:22px;display:grid;gap:8px;padding:0}
+.lines li{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:15.5px}
+.tips{margin-top:20px;display:grid;gap:8px;padding-left:0}
+.tips li{list-style:none;position:relative;padding-left:26px;color:#D5D9EC}.tips li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:22px}
+.card i{display:block;width:38px;height:4px;border-radius:4px;background:var(--brand);margin-bottom:14px}
+.card b{font-size:17.5px;display:block;line-height:1.35}
+.cta{margin-top:30px;background:radial-gradient(600px 300px at 0 0,rgba(var(--rgb),.35),transparent 70%),var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.cta h3{font-size:24px;margin-bottom:6px}
+footer{padding:30px 0 50px;color:var(--dim);font-size:13px;border-top:1px solid #11162B}
+@media (max-width:640px){.act{grid-template-columns:1fr}.badge{display:none}nav .x{font-size:13px}}
+</style></head><body>
+<nav><div class="wrap"><img id="logo" alt=""><div class="x"><b id="cl"></b> × Genesys Cloud</div><span class="badge" id="badge"></span></div></nav>
+<header class="hero"><div class="wrap">
+ <div class="kick" id="kick"></div><h1 id="h1"></h1><p class="lead" id="lead"></p>
+ <div class="player"><video id="vid" controls playsinline preload="metadata"></video></div>
+ <div class="row"><a class="btn p" id="dl" download>⬇ Download the film</a><span class="meta" id="vmeta"></span></div>
+</div></header>
+<main id="main"></main>
+<footer><div class="wrap" id="foot"></div></footer>
+<script>
+"use strict";
+const C={"mode": "presenter", "client": "Umniah", "color": "#202840", "rgb": "32,40,64", "logo": "https://www.umniah.com/storage/umnia-beyon-2.png", "agent": "Layla", "language": "Jordanian Arabic", "film": "umniah-demo-film.mp4", "poster": "umniah-demo-film.jpg", "presenter": {"name": "Zakaria Nasser", "email": "zack@example.com"}, "rtl": true, "story": {"title": "One customer, **one conversation**", "hook": "Rana wants fiber at home. Watch Umniah turn that intent into a booked installation in under two minutes.", "acts": [{"title": "The moment of interest", "show": "Open umniah.com/fiber in a private window; the invite appears.", "say": "Genesys sees Rana lingering on fiber and invites her in, at the right moment.", "link": "https://www.umniah.com/fiber/"}, {"title": "Layla books it", "show": "Tap Book fiber.", "say": "ليلى بتحجز التركيب جوّا المحادثة باللهجة الأردنية."}, {"title": "The supervisor view", "show": "Open the CX Command Center dashboard.", "say": "Every conversation, city by city, on one screen.", "link": "https://apps.mypurecloud.ie/directory/#/analytics/dashboards/4340fcae-c60c-4955-841c-edef14ce90e8"}], "tips": ["Use a private window so the invite shows", "Go On Queue before the hand-over act"]}, "customer": {"headline": "Umniah × **Genesys Cloud**", "summary": "How one fiber enquiry becomes a booked installation, in Jordanian Arabic, day and night.", "points": ["Answers in seconds, day and night", "Bookings completed inside the chat", "Every city on one live screen"], "cta": "Let's run a pilot on Umniah's real fiber journey"}, "links": [{"label": "CX Command Center", "url": "https://apps.mypurecloud.ie/directory/#/analytics/dashboards/4340fcae-c60c-4955-841c-edef14ce90e8"}], "lines": ["قصة عميلة وحدة من أمنية، من أول نقرة لحد ما خلصت طلبها.", "سارة بتتصفح باقات الفايبر، وجينيسيس بيلقط اللحظة الصح وبيدعيها للمحادثة.", "ليلى بتجاوب باللهجة الأردنية وبتحجز التركيب جوّا المحادثة.", "ولما بدها موظف، بيوصله الملخص كامل، وما بتعيد ولا كلمة.", "والإدارة بتشوف كل الأردن على شاشة وحدة.", "أمنية مع جينيسيس كلاود: كل عميل، محادثة وحدة."]};
+const $=i=>document.getElementById(i);
+const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const B=s=>E(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const ar=s=>/[؀-ۿ]/.test(String(s||""));
+const D=s=>`dir="${ar(s)?"rtl":"auto"}"`;
+const safe=u=>/^https:\/\//.test(String(u||""))?u:"";
+document.documentElement.style.setProperty("--brand",C.color||"#1f2a44");document.documentElement.style.setProperty("--rgb",C.rgb||"31,42,68");
+document.title=(C.client||"")+" · demo film";
+if(C.logo)$("logo").src=C.logo;else $("logo").remove();
+$("cl").textContent=C.client||"";
+$("vid").src=C.film;if(C.poster)$("vid").poster=C.poster;$("dl").href=C.film;
+$("vmeta").textContent="Narration: "+(C.language||"");
+const P=C.presenter||{},S=C.story||{},K=C.customer||{};
+let m="";
+if(C.mode==="presenter"){
+ $("badge").textContent="Internal · presenter notes";
+ $("kick").textContent="Demo film and run of show";
+ $("h1").innerHTML=B(S.title||(C.client+" × **Genesys Cloud**"));$("h1").setAttribute("dir",ar(S.title)?"rtl":"auto");
+ $("lead").textContent=S.hook||"";$("lead").setAttribute("dir",ar(S.hook)?"rtl":"auto");
+ if((S.acts||[]).length){m+=`<section><div class="wrap"><h2>The <b>story</b>, act by act</h2><p class="sub">Read from here while you present. Each act says what to open and what to say.</p><div class="acts">`+
+  S.acts.map(a=>`<div class="act"><div><h3 ${D(a.title)}>${E(a.title)}</h3>${a.show?`<div class="show" ${D(a.show)}>${E(a.show)}</div>`:""}${a.say?`<div class="say" ${D(a.say)}>${E(a.say)}</div>`:""}${safe(a.link)?`<a class="go" href="${E(a.link)}" target="_blank" rel="noopener">Open it ↗</a>`:""}</div></div>`).join("")+`</div></div></section>`;}
+ if((C.lines||[]).length)m+=`<section><div class="wrap"><h2>The film's <b>narration</b></h2><p class="sub">What the film says, scene by scene, so you can talk over it or pause on any moment.</p><ol class="lines">${C.lines.map(l=>`<li ${D(l)}>${E(l)}</li>`).join("")}</ol></div></section>`;
+ if((S.tips||[]).length||(C.links||[]).length){m+=`<section><div class="wrap"><h2>Before you <b>present</b></h2><ul class="tips">${(S.tips||[]).map(t=>`<li ${D(t)}>${E(t)}</li>`).join("")}</ul>`+
+  ((C.links||[]).length?`<div class="row">${C.links.filter(l=>safe(l.url)).map(l=>`<a class="btn s" href="${E(l.url)}" target="_blank" rel="noopener">${E(l.label||"Open")} ↗</a>`).join("")}</div>`:"")+`</div></section>`;}
+ $("foot").innerHTML=`Internal page for the presenter. Share the customer page with ${E(C.client)}, not this one.`+(P.name?` · Prepared by ${E(P.name)}`:"");
+}else{
+ $("badge").textContent="Prepared for "+(C.client||"");
+ $("kick").textContent="A demo prepared by IST Networks";
+ $("h1").innerHTML=B(K.headline||(C.client+" × **Genesys Cloud**"));$("h1").setAttribute("dir",ar(K.headline)?"rtl":"auto");
+ $("lead").textContent=K.summary||"";$("lead").setAttribute("dir",ar(K.summary)?"rtl":"auto");
+ if((K.points||[]).length)m+=`<section><div class="wrap"><h2>What it means for <b>${E(C.client)}</b></h2><div class="cards">${K.points.map(p=>`<div class="card"><i></i><b ${D(p)}>${E(p)}</b></div>`).join("")}</div>`;
+ else m+=`<section><div class="wrap">`;
+ const mail=P.email?`mailto:${encodeURIComponent(P.email)}?subject=${encodeURIComponent(C.client+" demo")}`:"";
+ m+=`<div class="cta"><h3 ${D(K.cta)}>${E(K.cta||"Let's build the real thing together")}</h3><p class="sub">${P.name?E(P.name)+", IST Networks":"IST Networks"}</p>${mail?`<div class="row"><a class="btn p" href="${mail}">Get in touch</a></div>`:""}</div></div></section>`;
+ $("foot").textContent="Demo data is illustrative. Built by IST Networks on Genesys Cloud.";
+}
+$("main").innerHTML=m;
+</script></body></html>
