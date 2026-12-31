@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         MOHESR - Mariam AI assistant (Genesys demo, ZN)
 // @namespace    ist-demo-studio
-// @version      3.1
+// @version      3.2
 // @description  Mariam (Genesys Cloud AVA) on mohesr.gov.ae in this browser only: one chat in Arabic and English that reads uploaded certificates, prepares the request, opens a Genesys case and hands over to a colleague.
 // @match        https://www.mohesr.gov.ae/*
 // @match        https://mohesr.gov.ae/*
@@ -419,7 +419,7 @@
       '.cards{display:flex;gap:10px;overflow-x:auto;flex:none;padding:2px 2px 10px;scrollbar-width:thin;scrollbar-color:#DCCB9F transparent}.card{flex:0 0 150px;border:1px solid #EADFC6;border-radius:16px;overflow:hidden;background:#fff;cursor:pointer;padding:0;text-align:start;transition:transform .18s,box-shadow .18s}.card:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(146,114,42,.2)}.card img{display:block;width:100%;height:76px;object-fit:cover}.card span{display:block;padding:9px 11px;font-size:13px;font-weight:700;color:#4A3812;line-height:1.45}' +
       '.qr{display:flex;gap:7px;flex-wrap:wrap;align-self:flex-start}.qr button{border:1.5px solid #E0CD9C;background:#fff;border-radius:14px;padding:9px 13px;font-size:14px;font-weight:700;color:#5B4313;cursor:pointer;min-height:42px;transition:background .15s}.qr button:hover{background:#FBF1D9}.qr.s button{font-size:22px;padding:4px 9px;color:#DCC48A;line-height:1.3}.qr.s button.on{color:#D9A32B;background:#FFF8E6}' +
       '.x,.lang{min-width:30px}button:focus-visible{outline:2px solid ' + GOLD + ';outline-offset:2px}.ask input,.ask input:focus{outline:0!important;box-shadow:none!important}.zz{outline:2px solid ' + GOLD + ';outline-offset:2px}@media(max-width:480px){.panel,.panel.chat{width:calc(100vw - 24px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}' +
-      '.hide{display:none!important}.panel{position:relative}' +
+      '.hide{display:none!important}.panel{position:relative}.panel:not(.chat) .clip{display:none}' +
       '.ask .clip{background:transparent;color:' + BRONZE + ';box-shadow:none;width:38px}.ask .clip:hover{background:#FBF1D9}.ask .clip svg{width:21px;height:21px;display:block;margin:auto}' +
       '.kc{align-self:stretch;flex:none;background:#fff;border:1px solid #E7D9B8;border-radius:18px;padding:14px 15px;font-size:14px;line-height:1.6;color:#2B2416;animation:pop .35s ease-out;box-shadow:0 6px 18px rgba(120,90,30,.08)}.kc h4{font-size:14.5px;font-weight:700;margin-bottom:9px}.kc small{font-size:12.5px;color:#7E6B45}' +
       '.kc .row{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #F3EBD8}.kc .row:first-of-type{border-top:0}.kc .row>span:nth-child(2){flex:1;font-weight:600}.ck{width:22px;height:22px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:#F3E9CF;color:#8A6A2A}.ck.y{background:#1E8E5A;color:#fff}.tg{font-size:12.5px;font-weight:700;color:#1E7A4E}.tg.n{color:#9A5B00}' +
