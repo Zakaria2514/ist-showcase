@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         MOHESR - Mariam AI assistant (Genesys demo, ZN)
 // @namespace    ist-demo-studio
-// @version      3.0
+// @version      3.1
 // @description  Mariam (Genesys Cloud AVA) on mohesr.gov.ae in this browser only: one chat in Arabic and English that reads uploaded certificates, prepares the request, opens a Genesys case and hands over to a colleague.
 // @match        https://www.mohesr.gov.ae/*
 // @match        https://mohesr.gov.ae/*
@@ -38,18 +38,14 @@
     ar: [['d6a359e4-39e0-4201-adc3-94aba2097b81.card-rec.jpg', 'الاعتراف بالمؤهلات', 'أرغب في الاعتراف بمؤهلي الدراسي'], ['6ff1aaab-fee4-42db-8066-91f1bac816eb.card-track.jpg', 'تتبّع طلبي', 'أرغب في معرفة حالة طلبي'], ['5b664c90-0e25-42c0-b8ae-9ddcac81ea0d.card-sch.jpg', 'البعثات الدراسية', 'أخبريني عن البعثات الدراسية للخارج'], ['bea57ab5-03fa-4b50-9eea-f8ea2d66e803.card-uni.jpg', 'التسجيل في الجامعات', 'كيف أسجل في الجامعات داخل الدولة؟'], ['2e5a7cc8-39fa-4901-bab1-0161af217ba0.card-ver.jpg', 'التحقق من الشهادات', 'أرغب في التحقق من صحة شهادة اعتراف']],
     en: [['d6a359e4-39e0-4201-adc3-94aba2097b81.card-rec.jpg', 'Qualification recognition', 'I want to get my qualification recognised'], ['6ff1aaab-fee4-42db-8066-91f1bac816eb.card-track.jpg', 'Track my application', 'I want to check the status of my application'], ['5b664c90-0e25-42c0-b8ae-9ddcac81ea0d.card-sch.jpg', 'Scholarships abroad', 'Tell me about scholarships to study abroad'], ['bea57ab5-03fa-4b50-9eea-f8ea2d66e803.card-uni.jpg', 'University admission', 'How do I apply to universities in the UAE?'], ['2e5a7cc8-39fa-4901-bab1-0161af217ba0.card-ver.jpg', 'Verify a certificate', 'I want to verify a recognition certificate']]
   };
-  function langOf(t) {
-    var a = (t.match(/[\u0600-\u06FF]/g) || []).length, l = (t.match(/[A-Za-z]/g) || []).length;
-    if (a > l) return 'ar';
-    if (l >= 4 && !a) {
-      if (/^[A-Z]{2,4}-?\d{4}-?\d{3,6}$/i.test(t.trim())) return null;            // application / certificate numbers
-      return (t.match(/\b\w*[2-9]\w*[a-z]\w*\b|\b(abi|abgha|shlon|wain|keef|kaif|3ndi|7ag|ana|mafi|wayed)\b/gi) || []).length >= 2 ? 'ar' : 'en';
-    }
-    return null;
+  function langOf(t) {                                                             // full English text = English, full Arabic text = Arabic, a mix or only numbers = stay as we are
+    var s = t.replace(/\b[A-Za-z]{2,4}[- ]?\d{4}[- ]?\d{3,6}\b/g, ' ').replace(/https?:\S+/g, ' '), ar = /[\u0600-\u06FF]/.test(s);
+    if (ar) s = s.replace(/\bUAE PASS\b|\b[A-Z]{2,5}\b/g, ' ');                     // PDF, MBA or UAE PASS inside an Arabic sentence is still Arabic
+    var en = /[A-Za-z]/.test(s); return ar && !en ? 'ar' : en && !ar ? 'en' : null;
   }
 
   /* 1. Hide the site's own chat */
-  var css = '#chatButton,#chatForm,#minimizedChatBar{display:none!important}';
+  var css = '#chatButton,#chatForm,#minimizedChatBar,#ist-mariam:not([data-v]),#genesys-messenger,#genesys-mxg-frame,.genesys-mxg-frame,.genesys-mxg-launcher-frame,.genesys-app{display:none!important}';
   function addCss() { if (document.getElementById('ist-hide-chat')) return; var s = document.createElement('style'); s.id = 'ist-hide-chat'; s.textContent = css; (document.head || document.documentElement).appendChild(s); }
   (function w() { if (!document.documentElement) return setTimeout(w, 20); addCss(); new MutationObserver(addCss).observe(document.documentElement, { childList: true }); })();
 
@@ -99,6 +95,7 @@
     if (s.lang !== cur || !t && !opts.length) return;
     if (opts.length) s.survey = true;
     var up = /#\s*UPLOAD\b/i.test(t), agt = /#\s*AGENT\b/i.test(t); t = t.replace(/\s*#\s*(UPLOAD|AGENT)\b\.?/gi, '').trim();
+    if (t && !opts.length && lastOut && !lastOut.rt) { var ra = (t.match(/[\u0600-\u06FF]/g) || []).length, rl = (t.match(/[A-Za-z]/g) || []).length; if (ra + rl > 15 && (ra > rl ? 'ar' : 'en') !== s.lang) { console.warn('ist-mariam wrong language, asking again'); lastOut.rt = 1; var am = lastOut; drop(s); var ns = sess(s.lang); am.text = am.mk(ns); ns.rec.seen = st.hist.length; ns.q.push(am); return; } }
     clearTimeout(waitTm); lastOut = null;
     st.hist.push({ w: 'b', t: t, l: s.lang, o: opts.length ? opts : undefined }); s.rec.seen = st.hist.length;
     if (s.finishing && !opts.length) drop(s);
@@ -133,7 +130,7 @@
     var s = sess(cur), msg = { type: 'Text', text: body(s), channel: { metadata: { customAttributes: { lang: cur, q1: (text || 'document').slice(0, 200) } } } };
     s.rec.seen = st.hist.length; s.q.push(msg); s.flush(); save();
     if (view) view.typing(true);
-    lastOut = msg; clearTimeout(waitTm);
+    msg.mk = body; lastOut = msg; clearTimeout(waitTm);
     waitTm = setTimeout(function () { if (lastOut !== msg) return; view && view.info(T[cur].late); drop(s); st.S[cur] = null; delete st.S[cur]; var n = sess(cur); n.rec.seen = 0; msg.text = body(n); n.rec.seen = st.hist.length; n.q.push(msg);
       waitTm = setTimeout(function () { if (lastOut === msg && view) { view.typing(false); view.info(T[cur].fail); } }, 40000); }, 40000);
   }
@@ -355,7 +352,9 @@
   /* 3. The launcher */
   var ORB = '<svg viewBox="0 0 100 100" class="spark"><path d="M50 10C53 35 65 47 90 50C65 53 53 65 50 90C47 65 35 53 10 50C35 47 47 35 50 10Z" fill="#FFF8E6"/><path d="M79 16C80 23 83 26 90 27C83 28 80 31 79 38C78 31 75 28 68 27C75 26 78 23 79 16Z" fill="#FFF8E6" opacity=".9"/><circle cx="23" cy="77" r="4" fill="#FFF8E6" opacity=".85"/></svg>';
   function ui() {
-    var host = document.createElement('div'); host.id = 'ist-mariam';
+    var host = document.createElement('div'); host.id = 'ist-mariam'; host.setAttribute('data-v', '3');
+    var oldN = 0, oldT = setInterval(function () {                                 // the first version of this script may still be installed: only this window stays
+      [].forEach.call(document.querySelectorAll('#ist-mariam:not([data-v])'), function (o) { o.remove(); }); if (++oldN > 120) clearInterval(oldT); }, 500);
     host.style.cssText = 'position:fixed;bottom:26px;right:26px;z-index:2147483000';
     document.body.appendChild(host);
     var r = host.attachShadow({ mode: 'open' });
