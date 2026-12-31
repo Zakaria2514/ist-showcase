@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         MOHESR - Mariam AI assistant (Genesys demo, ZN)
 // @namespace    ist-demo-studio
-// @version      2.0
+// @version      2.1
 // @description  Mariam (Genesys Cloud AVA) on mohesr.gov.ae in this browser only: one chat window in Arabic and English that follows the customer's language by itself.
 // @match        https://www.mohesr.gov.ae/*
 // @match        https://mohesr.gov.ae/*
@@ -189,12 +189,12 @@
       '.panel{display:flex;flex-direction:column}.panel.chat{width:410px;height:min(690px,calc(100vh - 60px))}.panel.chat .hd{padding:14px 18px 24px;flex:none}.panel.chat .mini{width:44px;height:44px}.panel.chat .mini .spark{width:24px;height:24px}.panel.chat .nm{font-size:17px}.panel.chat .rl{display:none}.panel.chat .live{margin-top:3px}' +
       '.panel.chat .bd{flex:1;min-height:0;display:flex;flex-direction:column;padding:0}.panel.chat #hi,.panel.chat #chips{display:none}.log{display:none}.panel.chat .log{display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;overflow-y:auto;padding:18px 16px 8px;scroll-behavior:smooth;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#DCCB9F transparent}' +
       '.panel.chat .ask{margin:6px 14px 0}.panel.chat .ft{margin:8px 0 12px}' +
-      '.b{max-width:86%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.75;color:#2B2416;background:#fff;border:1px solid #EFE6D2;align-self:flex-start;border-end-start-radius:6px;overflow-wrap:anywhere;animation:pop .3s ease-out}.b.u{align-self:flex-end;background:linear-gradient(135deg,' + BRONZE + ',#7A5F1F);color:#fff;border:0;border-start-start-radius:18px;border-end-start-radius:18px;border-end-end-radius:6px}.b[dir=ltr]{text-align:left}.b[dir=rtl]{text-align:right}.b b{font-weight:700}.b a{color:' + BRONZE + ';font-weight:700}.b p+p,.b ul+p,.b p+ul{margin-top:7px}.b ul{padding-inline-start:18px}' +
+      '.bb{max-width:86%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.75;color:#2B2416;background:#fff;border:1px solid #EFE6D2;align-self:flex-start;border-end-start-radius:6px;overflow-wrap:anywhere;animation:pop .3s ease-out}.bb.u{align-self:flex-end;background:linear-gradient(135deg,' + BRONZE + ',#7A5F1F);color:#fff;border:0;border-start-start-radius:18px;border-end-start-radius:18px;border-end-end-radius:6px}.bb[dir=ltr]{text-align:left}.bb[dir=rtl]{text-align:right}.bb b{font-weight:700}.bb a{color:' + BRONZE + ';font-weight:700}.bb p+p,.bb ul+p,.bb p+ul{margin-top:7px}.bb ul{padding-inline-start:18px}' +
       '.inf{align-self:center;font-size:12.5px;color:#8A744A;text-align:center;padding:2px 10px}' +
       '.ty{display:flex;gap:5px;padding:15px 16px}.ty i{width:7px;height:7px;border-radius:50%;background:' + GOLD + ';animation:tb 1.1s ease-in-out infinite}.ty i:nth-child(2){animation-delay:.15s}.ty i:nth-child(3){animation-delay:.3s}@keyframes tb{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}' +
       '.cards{display:flex;gap:10px;overflow-x:auto;flex:none;padding:2px 2px 10px;scrollbar-width:thin;scrollbar-color:#DCCB9F transparent}.card{flex:0 0 150px;border:1px solid #EADFC6;border-radius:16px;overflow:hidden;background:#fff;cursor:pointer;padding:0;text-align:start;transition:transform .18s,box-shadow .18s}.card:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(146,114,42,.2)}.card img{display:block;width:100%;height:76px;object-fit:cover}.card span{display:block;padding:9px 11px;font-size:13px;font-weight:700;color:#4A3812;line-height:1.45}' +
       '.qr{display:flex;gap:7px;flex-wrap:wrap;align-self:flex-start}.qr button{border:1.5px solid #E0CD9C;background:#fff;border-radius:14px;padding:9px 13px;font-size:14px;font-weight:700;color:#5B4313;cursor:pointer;min-height:42px;transition:background .15s}.qr button:hover{background:#FBF1D9}.qr.s button{font-size:22px;padding:4px 9px;color:#DCC48A;line-height:1.3}.qr.s button.on{color:#D9A32B;background:#FFF8E6}' +
-      '.x,.lang{min-width:30px}button:focus-visible,input:focus-visible{outline:2px solid ' + GOLD + ';outline-offset:2px}@media(max-width:480px){.panel,.panel.chat{width:calc(100vw - 24px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}' +
+      '.x,.lang{min-width:30px}button:focus-visible{outline:2px solid ' + GOLD + ';outline-offset:2px}.ask input,.ask input:focus{outline:0!important;box-shadow:none!important}.zz{outline:2px solid ' + GOLD + ';outline-offset:2px}@media(max-width:480px){.panel,.panel.chat{width:calc(100vw - 24px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}' +
       '.hide{display:none!important}' +
       '</style>' +
       '<div class="wrap" id="wrap">' +
@@ -241,9 +241,9 @@
       });
     }
     function down() { log.scrollTop = log.scrollHeight; }
-    function typing(v) { if (ty) { ty.remove(); ty = null; } if (v) { ty = mk('div', 'b ty'); ty.setAttribute('aria-hidden', 'true'); for (var i = 0; i < 3; i++) ty.appendChild(mk('i')); log.appendChild(ty); down(); } }
+    function typing(v) { if (ty) { ty.remove(); ty = null; } if (v) { ty = mk('div', 'bb ty'); ty.setAttribute('aria-hidden', 'true'); for (var i = 0; i < 3; i++) ty.appendChild(mk('i')); log.appendChild(ty); down(); } }
     function add(h) {
-      typing(false); if (h.t) { var e = mk('div', 'b' + (h.w === 'u' ? ' u' : '')); e.dir = langOf(h.t) ? T[langOf(h.t)].dir : T[h.l].dir; rich(e, h.t); log.appendChild(e); }
+      typing(false); if (h.t) { var e = mk('div', 'bb' + (h.w === 'u' ? ' u' : '')); e.dir = langOf(h.t) ? T[langOf(h.t)].dir : T[h.l].dir; rich(e, h.t); log.appendChild(e); }
       if (h.o) {
         var stars = h.o.length === 5 && h.o.every(function (o) { return /^[1-5]$/.test(o[1]); }), q = mk('div', 'qr' + (stars ? ' s' : ''));
         h.o.forEach(function (o, i) { var b = mk('button', '', stars ? '★' : o[0]); b.type = 'button'; if (stars) { b.setAttribute('aria-label', o[1] + ' / 5'); var lit = function (n) { [].forEach.call(q.children, function (c, j) { c.classList.toggle('on', j <= n); }); }; b.onmouseenter = function () { if (!q.done) lit(i); }; b.onfocus = b.onmouseenter; }
@@ -253,7 +253,7 @@
       down();
     }
     function hello() {
-      var e = mk('div', 'b'); var gl = st.gl || (st.gl = cur); e.dir = T[gl].dir; rich(e, T[gl].greet); log.appendChild(e);
+      var e = mk('div', 'bb'); var gl = st.gl || (st.gl = cur); e.dir = T[gl].dir; rich(e, T[gl].greet); log.appendChild(e);
       var c = mk('div', 'cards'); CARDS[gl].forEach(function (d) { var b = mk('button', 'card'); b.type = 'button'; var im = mk('img'); im.src = IMG + d[0]; im.alt = ''; b.appendChild(im); b.appendChild(mk('span', '', d[1])); b.onclick = function () { send(d[2]); }; c.appendChild(b); }); log.appendChild(c);
     }
     function toChat() { if (chat) return; chat = true; panel.classList.add('chat'); log.textContent = ''; hello(); st.hist.forEach(add); paint(); st.open = true; save(); }
