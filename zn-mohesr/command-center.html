@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mariam AI command center</title>
+<meta name="claude:search" content="A dashboard for an AI virtual assistant at a higher-education ministry: conversations, containment, topics, languages, satisfaction and a live feed of recent chats. Gold and deep bronze command-center look with large figures, bars and an hourly chart.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF8F1,#120D06);--card:light-dark(#FFFFFF,#1C150B);--ink:light-dark(#211A0E,#F6EEDC);--mut:light-dark(#7A6A4C,#B9A783);--line:light-dark(#EADFC8,#33281A);--gold:#B8913F;--bronze:#92722A;--deep:#2A1F0C;--ok:#2E8B57}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Kufi Arabic",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}h2{font-size:19px;margin:0 0 14px}small,.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}</style></head><body>
+<style>
+.hero{background:radial-gradient(120% 160% at 90% 0%,#C9A55A 0%,#92722A 30%,#4A3512 65%,#1E1608 100%);color:#FFF6E0;padding:30px 0 34px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,240,200,.16) 1px,transparent 1.2px);background-size:18px 18px;pointer-events:none}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;position:relative;z-index:1}
+.brand{display:flex;gap:14px;align-items:center}.orb{width:54px;height:54px;border-radius:50%;background:conic-gradient(#FFE7AD,#C9A55A,#6E5520,#F6D98F,#FFE7AD);display:grid;place-items:center;box-shadow:0 0 30px rgba(255,215,140,.6)}
+.orb span{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3D1,#E7C474 30%,#A67C2E 65%,#3E2B0D);display:grid;place-items:center;font-size:22px;color:#fff}
+.brand b{font-size:15px;display:block}.brand em{font-style:normal;font-size:13px;opacity:.85}
+.tabs{display:flex;gap:6px;background:rgba(0,0,0,.25);padding:5px;border-radius:14px}
+.tabs button{border:0;background:transparent;color:#FFF6E0;font:600 14px Inter;padding:10px 16px;border-radius:10px;cursor:pointer;min-height:44px}
+.tabs button.on{background:#FFF6E0;color:#3B2A0F}
+.hero h1{font-size:clamp(30px,4.4vw,48px);line-height:1.08;margin:26px 0 8px;max-width:900px;position:relative;z-index:1}
+.hero p{margin:0;opacity:.88;position:relative;z-index:1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:24px;position:relative;z-index:1}
+.k{background:rgba(255,248,230,.1);border:1px solid rgba(255,235,190,.25);border-radius:16px;padding:14px 16px;backdrop-filter:blur(6px)}
+.k span{font-size:13px;opacity:.85}.k b{display:block;font-size:32px;line-height:1.15;margin-top:4px}.k i{font-style:normal;font-size:12.5px;opacity:.8}
+</style>
+<header class="hero"><div class="w">
+ <div class="top"><div class="brand"><div class="orb"><span>✦</span></div><div><b>Mariam · AI command center</b><em>Ministry of Higher Education and Scientific Research · Genesys Cloud AI</em></div></div>
+ <div class="tabs" role="tablist"><button id="t-sim" class="on">Pilot month</button><button id="t-live">Mariam live</button><button id="t-cc">Contact center</button></div></div>
+ <h1 id="headline"></h1><p id="sub"></p>
+ <div class="kpis" id="kpis"></div>
+</div></header>
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin:22px auto}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.bar{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 52px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.bar div{height:12px;border-radius:8px;background:var(--line);overflow:hidden}.bar div i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--gold),var(--bronze))}
+.bar b{text-align:end;font-size:14px}
+.split{display:flex;height:18px;border-radius:10px;overflow:hidden;margin:10px 0}.split i{display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;background:var(--c)}
+svg{display:block;width:100%}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:start;padding:9px 8px;border-bottom:1px solid var(--line)}th{font-size:12.5px;color:var(--mut);font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;background:var(--line)}
+.stars{color:var(--gold);letter-spacing:1px}
+</style>
+<main class="w" id="simMain">
+ <div class="grid">
+  <section class="card"><h2>What people ask Mariam</h2><div id="topics"></div><p class="note" id="topicsNote"></p></section>
+  <section class="card"><h2>Languages and switching</h2><div class="split" id="split"></div><div class="legend" id="legend"></div>
+   <h2 style="margin-top:22px">Satisfaction after chat</h2><div id="rating"></div></section>
+ </div>
+ <div class="grid">
+  <section class="card"><h2>Conversations by hour</h2><svg id="hours" height="200"></svg><p class="note">Peak hours show when Mariam saves the most waiting time.</p></section>
+  <section class="card"><h2>Where the chat started</h2><div id="entry"></div></section>
+ </div>
+ <section class="card" style="margin-bottom:22px"><h2 id="feedTitle">Recent conversations</h2><div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>Channel</th><th>Language</th><th>Topic</th><th>Rating</th><th>Outcome</th></tr></thead><tbody id="feed"></tbody></table></div>
+ <p class="note" id="feedNote"></p></section>
+ <p class="note" style="margin:0 0 30px">All figures on this page are simulated sample data for the demo.</p>
+</main>
+<div id="lv" hidden></div>
+<div id="cc" hidden></div>
+<template id="lvT"><style>
+:host{color-scheme:dark;display:block;background:#0F0B05;--bg:#0F0B05;--card:#1A140B;--card2:#221A0E;--ink:#FBF3E1;--mut:#BCAA86;--line:#352A19;--gold:#E3BE72;--bronze:#9A7830;--ok:#5FD39A;--warn:#F0A24B}
+*{box-sizing:border-box;min-width:0;margin:0}
+.rt{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,"Noto Kufi Arabic",system-ui,sans-serif;overflow-x:clip;padding-top:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1480px;margin:0 auto;padding:0 24px 28px}
+header{display:flex;align-items:center;gap:16px;padding:18px 0;flex-wrap:wrap}
+.orb{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFF3D1,#E7C474 28%,#A67C2E 62%,#3E2B0D);display:grid;place-items:center;flex:none;box-shadow:0 0 26px rgba(227,190,114,.45)}
+.orb svg{width:26px}
+header h1{font-size:19px;font-weight:700;line-height:1.25}header p{font-size:13px;color:var(--mut)}
+.sp{flex:1}.demo{font-size:12.5px;color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:5px 12px}
+.clock{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px}.seg button{border:0;background:none;border-radius:9px;padding:9px 14px;font-weight:600;font-size:13.5px;color:var(--mut);min-height:40px}.seg button[aria-pressed=true]{background:var(--gold);color:#241804}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:20px;background:linear-gradient(110deg,#4A3512,#241A0B 45%,var(--card));overflow:hidden}
+.hero>div{padding:20px 22px;border-inline-start:1px solid rgba(255,235,190,.09)}.hero>div:first-child{border:0}
+.lab{font-size:13px;color:var(--mut)}.big{font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;font-size:34px;margin:4px 0}.hero>div:first-child .big{font-size:56px;color:#FFE3A4}
+.sub{font-size:13px;color:var(--mut)}.up{color:var(--ok);font-weight:600}
+.g{display:grid;gap:16px;margin-top:16px}.g1{grid-template-columns:minmax(0,1.05fr) minmax(0,1.35fr) minmax(0,1fr)}.g2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+h2{font-size:15.5px;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}h2 span{font-weight:500;font-size:12.5px;color:var(--mut)}
+/* live chat */
+.chat{display:flex;flex-direction:column;height:400px}.who{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mut);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.ms{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding-top:10px}
+.m{max-width:88%;padding:9px 13px;border-radius:15px;font-size:14px;line-height:1.6;animation:in .35s ease-out}.m.u{align-self:flex-end;background:#3A2D17;border-end-end-radius:5px}.m.b{align-self:flex-start;background:linear-gradient(120deg,#F3DCA6,#DDB767);color:#271A05;border-end-start-radius:5px}
+.m.t{letter-spacing:3px;font-weight:800}.m.s{align-self:center;background:none;color:var(--ok);font-size:13px;font-weight:600}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+/* flow */
+svg{display:block;width:100%}svg text{font-family:Inter,"Noto Kufi Arabic",sans-serif}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:2px 10px;font-size:13.5px;margin-bottom:11px}.row b{text-align:end;font-variant-numeric:tabular-nums}.row i{grid-column:1/-1;height:7px;border-radius:5px;background:var(--line);overflow:hidden}.row i::before{content:"";display:block;height:100%;width:var(--v);border-radius:5px;background:linear-gradient(90deg,var(--bronze),var(--gold));transition:width .8s}
+.feed{display:flex;flex-direction:column}.f{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;align-items:center;animation:in .4s ease-out}.f:last-child{border:0}.f time{color:var(--mut);font-variant-numeric:tabular-nums;font-size:12.5px}.f span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.f em{font-style:normal;color:var(--gold);font-size:12.5px;letter-spacing:1px}
+#ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 34px}.ins{display:flex;gap:12px;font-size:14px}.ins b{display:block}.ins p{color:var(--mut);font-size:13px}.ins svg{width:22px;height:22px;flex:none;margin-top:1px}
+.star{display:grid;grid-template-columns:18px minmax(0,1fr) 40px;gap:10px;font-size:13px;align-items:center;margin-top:7px}.star i{height:8px;border-radius:5px;background:var(--line);overflow:hidden}.star i::before{content:"";display:block;height:100%;width:var(--v);background:var(--gold);border-radius:5px}.star b{text-align:end;font-weight:600}
+.score{display:flex;align-items:baseline;gap:10px}.score b{font-size:44px;font-weight:800;line-height:1}
+@media(max-width:1100px){.g1,.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero{grid-template-columns:repeat(2,minmax(0,1fr))}.hero>div:first-child{grid-column:1/-1}.hero>div{border-top:1px solid rgba(255,235,190,.09)}}
+@media(max-width:900px){#ins{grid-template-columns:minmax(0,1fr)}}@media(max-width:700px){.w{padding:0 14px 20px}.g1,.g2{grid-template-columns:minmax(0,1fr)}.big{font-size:27px}.hero>div:first-child .big{font-size:44px}.hero>div{padding:16px}.sp{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.rt[dir=rtl] .hero{background:linear-gradient(-110deg,#4A3512,#241A0B 45%,var(--card))}.rt[dir=rtl] .row i::before{background:linear-gradient(-90deg,var(--bronze),var(--gold))}
+</style><div class="rt"><div class="w">
+<header><h1 id="ttl"></h1><div class="sp"></div><span class="demo" id="demo"></span><span class="clock" id="clock"></span>
+<div class="seg" role="group" aria-label="Language"><button id="en" aria-pressed="true">English</button><button id="ar" aria-pressed="false" lang="ar">العربية</button></div></header>
+<section class="hero" id="hero"></section>
+<div class="g g1">
+ <section class="c chat"><h2 id="h-chat"></h2><div class="who"><i class="dot"></i><span id="who"></span></div><div class="ms" id="ms" aria-hidden="true"></div></section>
+ <section class="c"><h2 id="h-flow"></h2><svg id="flow" viewBox="0 0 660 360" role="img"></svg></section>
+ <section class="c"><h2 id="h-feed"></h2><div class="feed" id="feed"></div></section>
+</div>
+<div class="g g2">
+ <section class="c"><h2 id="h-hour"></h2><svg id="hours" viewBox="0 0 720 250" role="img"></svg></section>
+ <section class="c"><h2 id="h-top"></h2><div id="top"></div></section>
+ <section class="c"><h2 id="h-csat"></h2><div class="score"><b id="cs">4.7</b><span class="sub" id="csn"></span></div><div id="stars"></div></section>
+</div>
+<div class="g" style="grid-template-columns:minmax(0,1fr)"><section class="c"><h2 id="h-ins"></h2><div id="ins"></div></section></div>
+</div>
+</div></template>
+<template id="ccT"><style>
+:host{color-scheme:dark;display:block;background:#0F0B05;--bg:#0F0B05;--card:#1A140B;--card2:#221A0E;--ink:#FBF3E1;--mut:#BCAA86;--line:#352A19;--gold:#E3BE72;--bronze:#9A7830;--ok:#5FD39A;--warn:#F0A24B}
+*{box-sizing:border-box;min-width:0;margin:0}
+.rt{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,"Noto Kufi Arabic",system-ui,sans-serif;overflow-x:clip;padding-top:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1480px;margin:0 auto;padding:0 24px 28px}
+header{display:flex;align-items:center;gap:16px;padding:18px 0;flex-wrap:wrap}
+.orb{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFF3D1,#E7C474 28%,#A67C2E 62%,#3E2B0D);display:grid;place-items:center;flex:none;box-shadow:0 0 26px rgba(227,190,114,.45)}
+.orb svg{width:26px}
+header h1{font-size:19px;font-weight:700;line-height:1.25}header p{font-size:13px;color:var(--mut)}
+.sp{flex:1}.demo{font-size:12.5px;color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:5px 12px}
+.clock{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px}.seg button{border:0;background:none;border-radius:9px;padding:9px 14px;font-weight:600;font-size:13.5px;color:var(--mut);min-height:40px}.seg button[aria-pressed=true]{background:var(--gold);color:#241804}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:20px;background:linear-gradient(110deg,#4A3512,#241A0B 45%,var(--card));overflow:hidden}
+.hero>div{padding:20px 22px;border-inline-start:1px solid rgba(255,235,190,.09)}.hero>div:first-child{border:0}
+.lab{font-size:13px;color:var(--mut)}.big{font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;font-size:34px;margin:4px 0}.hero>div:first-child .big{font-size:56px;color:#FFE3A4}
+.sub{font-size:13px;color:var(--mut)}.up{color:var(--ok);font-weight:600}
+.g{display:grid;gap:16px;margin-top:16px}.g1{grid-template-columns:minmax(0,1.05fr) minmax(0,1.35fr) minmax(0,1fr)}.g2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+h2{font-size:15.5px;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}h2 span{font-weight:500;font-size:12.5px;color:var(--mut)}
+/* live chat */
+.chat{display:flex;flex-direction:column;height:400px}.who{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mut);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.ms{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding-top:10px}
+.m{max-width:88%;padding:9px 13px;border-radius:15px;font-size:14px;line-height:1.6;animation:in .35s ease-out}.m.u{align-self:flex-end;background:#3A2D17;border-end-end-radius:5px}.m.b{align-self:flex-start;background:linear-gradient(120deg,#F3DCA6,#DDB767);color:#271A05;border-end-start-radius:5px}
+.m.t{letter-spacing:3px;font-weight:800}.m.s{align-self:center;background:none;color:var(--ok);font-size:13px;font-weight:600}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+/* flow */
+svg{display:block;width:100%}svg text{font-family:Inter,"Noto Kufi Arabic",sans-serif}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:2px 10px;font-size:13.5px;margin-bottom:11px}.row b{text-align:end;font-variant-numeric:tabular-nums}.row i{grid-column:1/-1;height:7px;border-radius:5px;background:var(--line);overflow:hidden}.row i::before{content:"";display:block;height:100%;width:var(--v);border-radius:5px;background:linear-gradient(90deg,var(--bronze),var(--gold));transition:width .8s}
+.feed{display:flex;flex-direction:column}.f{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;align-items:center;animation:in .4s ease-out}.f:last-child{border:0}.f time{color:var(--mut);font-variant-numeric:tabular-nums;font-size:12.5px}.f span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.f em{font-style:normal;color:var(--gold);font-size:12.5px;letter-spacing:1px}
+#ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 34px}.ins{display:flex;gap:12px;font-size:14px}.ins b{display:block}.ins p{color:var(--mut);font-size:13px}.ins svg{width:22px;height:22px;flex:none;margin-top:1px}
+.star{display:grid;grid-template-columns:18px minmax(0,1fr) 40px;gap:10px;font-size:13px;align-items:center;margin-top:7px}.star i{height:8px;border-radius:5px;background:var(--line);overflow:hidden}.star i::before{content:"";display:block;height:100%;width:var(--v);background:var(--gold);border-radius:5px}.star b{text-align:end;font-weight:600}
+.score{display:flex;align-items:baseline;gap:10px}.score b{font-size:44px;font-weight:800;line-height:1}
+@media(max-width:1100px){.g1,.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero{grid-template-columns:repeat(2,minmax(0,1fr))}.hero>div:first-child{grid-column:1/-1}.hero>div{border-top:1px solid rgba(255,235,190,.09)}}
+@media(max-width:900px){#ins{grid-template-columns:minmax(0,1fr)}}@media(max-width:700px){.w{padding:0 14px 20px}.g1,.g2{grid-template-columns:minmax(0,1fr)}.big{font-size:27px}.hero>div:first-child .big{font-size:44px}.hero>div{padding:16px}.sp{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.rt[dir=rtl] .hero{background:linear-gradient(-110deg,#4A3512,#241A0B 45%,var(--card))}.rt[dir=rtl] .row i::before{background:linear-gradient(-90deg,var(--bronze),var(--gold))}
+.cc1{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.cc2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.1fr)}
+.qh,.qr{display:grid;grid-template-columns:minmax(0,1.7fr) 62px 74px 78px minmax(0,1.2fr);gap:12px;align-items:center;font-size:14px}.qh{color:var(--mut);font-size:12.5px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.qr{padding:12px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.qr:last-child{border:0}.qr>b{font-weight:600}.qr .bad{color:var(--warn);font-weight:700}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;align-items:center}.sl i{height:9px;border-radius:5px;background:var(--line);overflow:hidden;position:relative}.sl i::before{content:"";display:block;height:100%;width:var(--v);background:var(--k);border-radius:5px;transition:width .8s}.sl em{font-style:normal;font-weight:700;text-align:end}
+.ags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.a{display:flex;gap:10px;align-items:center;padding:10px 11px;border:1px solid var(--line);border-radius:14px;background:var(--card2)}.a>i{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;color:#1A1206;background:var(--k)}.a.m>i{background:radial-gradient(circle at 34% 28%,#FFF3D1,#E7C474 28%,#A67C2E 70%);color:#fff}
+.a div{min-width:0}.a b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.a span{font-size:12.5px;color:var(--k);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;margin-bottom:14px;font-size:14px}.ch b{font-variant-numeric:tabular-nums}.ch i{grid-column:1/-1;height:12px;border-radius:7px;overflow:hidden;display:flex;gap:2px;background:var(--line)}.ch i u{height:100%;display:block;transition:width .8s}.ch small{grid-column:1/-1;color:var(--mut);font-size:12.5px}
+.al{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;animation:in .4s}.al:last-child{border:0}.al>i{width:9px;height:9px;border-radius:50%;background:var(--k);flex:none;margin-top:7px}.al p{color:var(--mut);font-size:13px}
+@media(max-width:1100px){.cc1,.cc2{grid-template-columns:minmax(0,1fr)}}@media(max-width:700px){.ags{grid-template-columns:repeat(2,minmax(0,1fr))}.qh{display:none}.qr{grid-template-columns:minmax(0,1fr) 40px 52px 60px}.qr .sl{grid-column:1/-1}}
+</style><div class="rt"><div class="w"><header><h1 id="ttl"></h1><div class="sp"></div><span class="demo" id="demo"></span><span class="clock" id="clock"></span><div class="seg" role="group" aria-label="Language"><button id="en" aria-pressed="true">English</button><button id="ar" aria-pressed="false" lang="ar">العربية</button></div></header>
+<section class="hero" id="hero"></section>
+<div class="g cc1"><section class="c"><h2 id="h-q"></h2><div id="queues"></div></section><section class="c"><h2 id="h-who"></h2><svg id="stack" viewBox="0 0 560 270" role="img"></svg></section></div>
+<div class="g cc2"><section class="c"><h2 id="h-ag"></h2><div class="ags" id="ags"></div></section><section class="c"><h2 id="h-ch"></h2><div id="chs"></div></section><section class="c"><h2 id="h-al"></h2><div id="als"></div></section></div></div>
+</div></template>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TOP={ApplicationStatus:"Application status",RecognitionAbroad:"Degree recognition · abroad",RecognitionUAE:"Degree recognition · UAE",CertificateVerification:"Certificate verification",Scholarships:"Scholarships",UniversityAdmission:"University admission",FeesAndTimelines:"Fees and timelines",InstitutionsLicensing:"Institutions and licensing",Complaint:"Complaint",ContactHuman:"Asked for a person",Other:"Other"};
+// simulated pilot month (deterministic)
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const SIM={total:18430,contained:0.91,rating:4.7,resolved:0.89,aht:"1m 52s",ar:0.62,switch:0.07,
+ topics:[["ApplicationStatus",31],["RecognitionAbroad",24],["FeesAndTimelines",12],["RecognitionUAE",9],["Scholarships",8],["CertificateVerification",6],["UniversityAdmission",5],["ContactHuman",3],["Complaint",2]],
+ ratings:[[5,80],[4,13],[3,4],[2,2],[1,1]],entry:[["Typed a question",46],["Track my application card",22],["Recognition card",14],["Scholarships card",8],["Verify a certificate card",6],["University admission card",4]],
+ hours:Array.from({length:24},(_,h)=>Math.round(40+900*Math.exp(-((h-11)**2)/18)+500*Math.exp(-((h-20)**2)/8)+rnd()*60))};
+const feedSim=()=>{const t=Object.keys(TOP),o=[];for(let i=0;i<8;i++){const k=t[Math.floor(rnd()*7)];o.push({time:`${String(9+i).padStart(2,"0")}:${String(Math.floor(rnd()*59)).padStart(2,"0")}`,ch:rnd()>.8?"Voice":"Web chat",lang:rnd()>.38?"Arabic":"English",topic:TOP[k],rating:rnd()>.15?5:4,out:"Resolved by Mariam"})}return o};
+function bars(el,items,total,fmt){el.innerHTML=items.map(([n,v])=>`<div class="bar"><span>${esc(n)}</span><div><i style="width:${total?Math.max(2,v/total*100):0}%"></i></div><b>${fmt(v)}</b></div>`).join("")||'<p class="mut">No data yet.</p>'}
+function hours(arr){const svg=$("hours"),W=svg.clientWidth||600,H=200,m=Math.max(1,...arr),bw=W/24;
+ svg.innerHTML=arr.map((v,i)=>{const h=(v/m)*(H-34);return `<rect x="${i*bw+2}" y="${H-22-h}" width="${bw-4}" height="${h}" rx="4" fill="url(#g)"/>`+(i%3==0?`<text x="${i*bw+bw/2}" y="${H-6}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".6">${i}:00</text>`:"")}).join("")+`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9B567"/><stop offset="1" stop-color="#92722A"/></linearGradient></defs>`}
+function kpis(list){$("kpis").innerHTML=list.map(([l,v,s])=>`<div class="k"><span>${esc(l)}</span><b>${esc(v)}</b><i>${esc(s)}</i></div>`).join("")}
+function split(ar,sw){$("split").innerHTML=`<i style="width:${ar*100}%;background:#92722A"></i><i style="width:${(1-ar)*100}%;background:#D9B567"></i>`;
+ $("legend").innerHTML=`<span style="--c:#92722A">Arabic ${Math.round(ar*100)}%</span><span style="--c:#D9B567">English ${Math.round((1-ar)*100)}%</span><span style="--c:#2E8B57">Switched language mid-chat ${Math.round(sw*100)}%</span>`}
+function feed(rows,note){$("feed").innerHTML=rows.map(r=>`<tr><td>${esc(r.time)}</td><td>${esc(r.ch)}</td><td>${esc(r.lang)}</td><td><span class="pill">${esc(r.topic)}</span></td><td class="stars">${r.rating?"★".repeat(+r.rating):"–"}</td><td>${esc(r.out)}</td></tr>`).join("")||'<tr><td colspan="6" class="mut">No conversations yet.</td></tr>';$("feedNote").textContent=note}
+function sim(){seed=7;
+ $("headline").textContent="Mariam resolved 9 in 10 questions with no call and no wait";
+ $("sub").textContent="Pilot month on mohesr.gov.ae chat and the 800 line · simulated sample data";
+ kpis([["Conversations","18,430","this month"],["Handled end to end","91%","no call or visit needed"],["Average rating","4.7 / 5","after-chat survey"],["Fully resolved","89%","customers who said yes"],["Time to answer","< 3 s","24/7, both languages"],["Calls avoided","16,770","≈ 2,100 agent hours"]]);
+ bars($("topics"),SIM.topics.map(([k,v])=>[TOP[k],v]),100,v=>v+"%");$("topicsNote").textContent="Topic detected from the customer's questions.";
+ split(SIM.ar,SIM.switch);bars($("rating"),SIM.ratings.map(([s,v])=>["★".repeat(s),v]),100,v=>v+"%");
+ bars($("entry"),SIM.entry,100,v=>v+"%");hours(SIM.hours);$("feedTitle").textContent="Recent conversations (sample)";feed(feedSim(),"Sample rows for the simulated month.")}
+function live(){$("headline").textContent="Every conversation, as it happens";$("sub").textContent="What the Ministry's supervisors would see on their screen · simulated sample data";if(!window.mrLive)startLive()}
+const tabs={sim:$("t-sim"),live:$("t-live"),cc:$("t-cc")};function cc(){$("headline").textContent="Mariam and the team, on one screen";$("sub").textContent="Calls, chats, WhatsApp and email for the whole contact center · simulated sample data";if(!window.mrCC)startCC()}let cur="sim";
+function show(k){cur=k;tabs.sim.classList.toggle("on",k==="sim");tabs.live.classList.toggle("on",k==="live");tabs.cc.classList.toggle("on",k==="cc");$("kpis").hidden=$("simMain").hidden=k!=="sim";$("lv").hidden=k!=="live";$("cc").hidden=k!=="cc";({sim,live,cc})[k]()}
+tabs.sim.onclick=()=>show("sim");tabs.live.onclick=()=>show("live");tabs.cc.onclick=()=>show("cc");
+const ro=new ResizeObserver(()=>{if(cur==="sim")hours(SIM.hours)});ro.observe($("hours"));setTimeout(()=>show(({"#live":"live","#cc":"cc"})[location.hash]||"sim"));
+}
+</script>
+<script>
+function startLive(){window.mrLive=1;const HOST=document.getElementById("lv"),SR=HOST.attachShadow({mode:"open"});SR.append(document.getElementById("lvT").content.cloneNode(true));const RT=SR.querySelector(".rt");
+
+"use strict";const $=i=>SR.getElementById(i);let L="en";
+const T={en:{ttl:"Live operation",org:"Ministry of Higher Education and Scientific Research",demo:"Demo data",
+ k:[["Conversations today","across chat and phone"],["Solved by Mariam","no call or visit needed"],["Talking to her now","at the same time"],["First answer","any hour, both languages"],["Staff hours saved","today"]],
+ chat:["Happening now","one of the open conversations"],flow:["Where today's requests go","live"],feed:["Just finished","last few minutes"],hour:["Conversations by hour","today, compared with a normal day"],top:["What people need",""],csat:["How people feel after","survey"],ins:["What Mariam noticed","suggested actions for the Ministry"],
+ ch:["Website chat","Phone line"],mid:"Mariam",out:["Answered from official services","Application status given","Certificates verified","Directed to the Ministry team"],
+ tp:["Application status","Degree from abroad","Fees and timing","Degree from the UAE","Scholarships","Verify a certificate"],csn:"out of 5",
+ leg:["Today","Normal day"],
+ in:[["Name changes hold up 1 in 5 degree requests","Ask for the marriage certificate or endorsed passport on the first page of the form."],["Questions about medicine scholarships rose 38% this week","Publish the approved universities list on the home page."],["1 in 9 people switch language in the middle of a chat","None of them had to repeat their question."]]},
+ar:{ttl:"العمليات المباشرة",org:"وزارة التعليم العالي والبحث العلمي",demo:"بيانات تجريبية",
+ k:[["محادثات اليوم","عبر الدردشة والهاتف"],["حلّتها مريم","بدون اتصال أو زيارة"],["يتحدثون معها الآن","في الوقت نفسه"],["أول رد","في أي وقت وباللغتين"],["ساعات عمل تم توفيرها","اليوم"]],
+ chat:["يحدث الآن","إحدى المحادثات المفتوحة"],flow:["إلى أين تذهب طلبات اليوم","مباشر"],feed:["انتهت للتو","آخر الدقائق"],hour:["المحادثات حسب الساعة","اليوم مقارنة بيوم عادي"],top:["ماذا يحتاج الناس",""],csat:["شعور المتعاملين بعد المحادثة","استبيان"],ins:["ما لاحظته مريم","إجراءات مقترحة للوزارة"],
+ ch:["دردشة الموقع","الخط الهاتفي"],mid:"مريم",out:["إجابة من الخدمات الرسمية","متابعة حالة الطلب","التحقق من الشهادات","توجيه إلى فريق الوزارة"],
+ tp:["حالة الطلب","شهادة من الخارج","الرسوم والمدة","شهادة من داخل الدولة","البعثات الدراسية","التحقق من شهادة"],csn:"من 5",
+ leg:["اليوم","يوم عادي"],
+ in:[["تغيير الاسم يؤخر طلباً من كل 5 طلبات معادلة","اطلبوا عقد الزواج أو جواز السفر المصادق عليه في أول صفحة من النموذج."],["ارتفعت أسئلة بعثات الطب 38% هذا الأسبوع","انشروا قائمة الجامعات المعتمدة في الصفحة الرئيسية."],["شخص من كل 9 يغيّر اللغة أثناء المحادثة","ولم يضطر أحد منهم لإعادة سؤاله."]]}};
+const TPV=[31,24,14,12,11,8],ST=[79,15,4,1,1],OUT=[52,31,10,7];
+const C=[
+ {l:["Website chat · Arabic","دردشة الموقع · العربية"],r:1,m:[["u","وين وصل طلبي؟"],["b","من عيوني، بس عطني رقم الطلب عشان أشوفه لك."],["u","REC-2026-48213"],["b","طلبك يا أحمد عند جامعة مانشستر الحين يتأكدون من الشهادة، وما عليك أي شي. المتوقع يخلص 14 يناير."],["u","عندي مقابلة يوم 10 ويبون الشهادة!"],["b","التقرير بيطلع بعدها بأربع أيام. خبّرهم إنه قيد الإجراء وعطهم رقم الطلب، وأول ما يصدر يوصلك على الإيميل."],["u","ريحتيني، مشكورة"]]},
+ {l:["Website chat · English","دردشة الموقع · الإنجليزية"],r:0,m:[["u","I applied ages ago and nobody told me anything"],["b","That's not a nice wait. Send me your application number and I'll look right now."],["u","REC-2026-51907"],["b","Found it, Priya. Your name on the degree doesn't match your passport, so they need your marriage certificate by 11 January."],["u","seriously? that's all?"],["b","That's all. Upload it in My Applications and it should be done within 5 working days."],["u","doing it tonight, thanks Mariam"]]},
+ {l:["Phone line · Arabic","الخط الهاتفي · العربية"],r:1,m:[["u","درست الماجستير في بريطانيا، شو المطلوب؟"],["b","مبروك الماجستير! تحتاج شهادتك الأصلية وصورة الجواز. الرسوم 400 درهم وتاخذ 18 يوم عمل."],["u","واسمي تغيّر بعد الزواج"],["b","زين إنك قلتي. ارفعي عقد الزواج مع الأوراق من البداية وما بيتأخر الطلب."],["u","تسلمين"]]},
+ {l:["Website chat · English","دردشة الموقع · الإنجليزية"],r:0,m:[["u","HR here, is EQ-2025-778421 genuine?"],["b","Yes, it's genuine. Omar Haddad, Computer Engineering, American University of Beirut, issued 19 June 2025."],["u","and EQ-2024-100233?"],["b","That one isn't valid. The Ministry cancelled it on 2 March 2024, so please don't rely on it."],["u","wow, that saved us. thank you"]]}];
+const S={tot:0,sol:91.2,now:37,sec:2.1};const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const nf=n=>n.toLocaleString("en-US");
+function hero(){const v=[nf(S.tot),S.sol.toFixed(1)+"%",S.now,S.sec.toFixed(1)+(L==="ar"?" ث":" s"),nf(Math.round(S.tot*.1155))];const h=$("hero");
+ if(h.dataset.l!==L){h.dataset.l=L;h.innerHTML=T[L].k.map((k,i)=>`<div><div class="lab">${k[0]}</div><div class="big" id="k${i}"></div><div class="sub">${k[1]}</div></div>`).join("")}
+ v.forEach((x,i)=>$("k"+i).textContent=x)}
+function h2(id,a){$(id).innerHTML=`${a[0]}<span>${a[1]}</span>`}
+/* requests travelling through Mariam */
+const P=[];function flow(){const ar=L==="ar",X=x=>ar?660-x:x,an=ar?"end":"start",t=T[L];let s='<defs><radialGradient id="o" cx=".34" cy=".28"><stop offset="0" stop-color="#FFF3D1"/><stop offset=".3" stop-color="#E7C474"/><stop offset=".68" stop-color="#A67C2E"/><stop offset="1" stop-color="#4A3410"/></radialGradient></defs>';
+ P.length=0;const inn=[[96,.78],[264,.22]],ys=[46,136,226,316];
+ inn.forEach(([y,v],i)=>{const d=`M${X(118)} ${y}C${X(190)} ${y} ${X(190)} 180 ${X(262)} 180`;P.push({d,w:v,k:"i"});s+=`<path d="${d}" fill="none" stroke="#9A7830" stroke-opacity=".38" stroke-width="${10+v*34}"/><text x="${X(8)}" y="${y-3}" text-anchor="start" font-size="14" font-weight="600" fill="#FBF3E1" ${ar?'direction="rtl"':''}>${t.ch[i]}</text><text x="${X(8)}" y="${y+17}" ${ar?'direction="rtl"':''} font-size="13" fill="#BCAA86">${Math.round(v*100)}%</text>`});
+ ys.forEach((y,i)=>{const v=OUT[i],d=`M${X(322)} 180C${X(372)} 180 ${X(372)} ${y} ${X(412)} ${y}`;P.push({d,w:v/100,k:"o"});s+=`<path d="${d}" fill="none" stroke="${i===3?"#F0A24B":"#E3BE72"}" stroke-opacity=".3" stroke-width="${4+v*.6}"/><text x="${X(424)}" y="${y-4}" ${ar?'direction="rtl"':''} font-size="13" font-weight="600" fill="#FBF3E1">${t.out[i]}</text><text x="${X(424)}" y="${y+16}" ${ar?'direction="rtl"':''} font-size="13" fill="#BCAA86" id="of${i}">${nf(Math.round(S.tot*v/100))}</text>`});
+ s+=`<g id="dots"></g><circle cx="${X(292)}" cy="180" r="46" fill="#E3BE72" opacity=".14"/><circle cx="${X(292)}" cy="180" r="36" fill="url(#o)"/><path transform="translate(${X(292)-17} 163) scale(.34)" d="M50 8C53 35 65 47 92 50C65 53 53 65 50 92C47 65 35 53 8 50C35 47 47 35 50 8Z" fill="#FFF8E6"/><text x="${X(292)}" y="250" text-anchor="middle" font-size="15" font-weight="700" fill="#FFE3A4">${t.mid}</text>`;
+ $("flow").innerHTML=s;$("flow").setAttribute("aria-label",t.flow[0]);}
+let ps=[];function pick(k){const a=P.filter(p=>p.k===k);let r=Math.random();for(const p of a){if((r-=p.w)<0)return p}return a[0]}
+function spawn(k){const p=pick(k),e=document.createElementNS("http://www.w3.org/2000/svg","circle"),q=document.createElementNS("http://www.w3.org/2000/svg","path");q.setAttribute("d",p.d);e.setAttribute("r",4);e.setAttribute("opacity",0);e.setAttribute("fill","#FFE9B8");$("dots").append(e);ps.push({e,q,n:q.getTotalLength(),t:0,k})}
+let last=0,acc=0;function tick(t){const dt=Math.min(.05,(t-last)/1e3);last=t;acc+=dt;if(acc>.28&&!(document.hidden||HOST.hidden)){acc=0;spawn("i")}
+ ps=ps.filter(p=>{p.t+=dt/1.5;if(p.t>=1||!p.e.isConnected){p.e.remove();if(p.k==="i"&&$("dots"))spawn("o");return false}const c=p.q.getPointAtLength(p.n*p.t);p.e.setAttribute("cx",c.x);p.e.setAttribute("cy",c.y);p.e.setAttribute("opacity",Math.min(1,Math.sin(p.t*Math.PI)*2));return true});requestAnimationFrame(tick)}
+/* conversation */
+let ci=0,tk=0;function add(c,h,dir){const m=document.createElement("div");m.className="m "+c;m.dir=dir;m.textContent=h;$("ms").append(m);while($("ms").children.length>7)$("ms").firstChild.remove();return m}
+const zz=ms=>new Promise(r=>setTimeout(r,ms));
+async function talk(){const me=++tk;for(;;){const c=C[ci++%C.length],d=c.r?"rtl":"ltr";$("ms").textContent="";$("who").textContent=c.l[L==="ar"?1:0];$("who").dataset.i=(ci-1)%C.length;
+ for(const[w,x]of c.m){if(w==="b"){const t=add("b t","•••",d);await zz(reduce?300:1300);t.remove()}else await zz(1500);if(me!==tk)return;add(w,x,d);await zz(900+x.length*32)}
+ add("s",(L==="ar"?"تم الحل":"Solved")+" · ★★★★★",L==="ar"?"rtl":"ltr");done(c);await zz(3200);if(me!==tk)return}}
+/* finished list */
+const F=[];const pad=n=>String(n).padStart(2,"0");const hm=d=>pad(d.getHours())+":"+pad(d.getMinutes());
+function row(i,min){return{d:new Date(Date.now()-min*6e4),i,s:Math.random()>.18?5:4}}[0,1,3,4,2,0,5].forEach((i,n)=>F.push(row(i,n*1.4+1)));
+function feed(){$("feed").innerHTML=F.slice(0,8).map(f=>`<div class="f"><time>${hm(f.d)}</time><span>${T[L].tp[f.i]}</span><em aria-label="${f.s} / 5">${"★".repeat(f.s)}</em></div>`).join("")}
+function done(c){F.unshift({d:new Date(),i:[0,0,1,5][C.indexOf(c)],s:5});F.length=Math.min(F.length,12);feed()}
+/* hours */
+const N=[12,8,5,4,5,11,34,88,142,176,190,184,168,150,138,121,104,96,99,112,118,92,58,30],D=[14,10,6,5,7,14,42,104,171,214,238,229,205,183,162,146,131,118,127,148,156,117,71,36];
+S.tot=(()=>{const d=new Date(),h=d.getHours();return Math.round(D.slice(0,h).reduce((a,b)=>a+b,0)+D[h]*d.getMinutes()/60)+3})();
+function hours(){const now=new Date().getHours(),ar=L==="ar",W=720,H=250,x=i=>{const v=24+i*(W-48)/23;return ar?W-v:v},y=v=>H-34-v/250*(H-64);const pt=(a,n)=>a.slice(0,n).map((v,i)=>x(i)+" "+y(v)).join("L"),n=Math.max(2,now+1);
+ $("hours").innerHTML=`<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3BE72" stop-opacity=".5"/><stop offset="1" stop-color="#E3BE72" stop-opacity="0"/></linearGradient></defs>`+[0,6,12,18,23].map(i=>`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="12.5" fill="#BCAA86">${pad(i)}:00</text>`).join("")+
+ `<path d="M${pt(N,24)}" fill="none" stroke="#7F6D4B" stroke-width="2" stroke-dasharray="5 6"/><path d="M${pt(D,n)}L${x(n-1)} ${H-34}L${x(0)} ${H-34}Z" fill="url(#a)"/><path d="M${pt(D,n)}" fill="none" stroke="#E3BE72" stroke-width="3" stroke-linejoin="round"/><circle cx="${x(n-1)}" cy="${y(D[n-1])}" r="6" fill="#FFF3D1"/>`+
+ `<g font-size="13" fill="#FBF3E1"><path d="M${ar?W-14:14} 14h${ar?-22:22}" stroke="#E3BE72" stroke-width="3"/><text x="${ar?W-44:44}" y="18" ${ar?'direction="rtl"':''}>${T[L].leg[0]}</text><path d="M${ar?W-120:110} 14h${ar?-22:22}" stroke="#7F6D4B" stroke-width="2" stroke-dasharray="5 4"/><text x="${ar?W-150:140}" y="18" ${ar?'direction="rtl"':''}>${T[L].leg[1]}</text></g>`}
+const IC=['<path d="M4 4h10l6 6v10H4z M14 4v6h6 M8 14h8 M8 17h5"/>','<path d="M3 17l6-6 4 4 8-9 M15 6h6v6"/>','<path d="M4 7h13l-3-3 M20 17H7l3 3"/>'];
+function all(){const t=T[L];RT.lang=L;RT.dir=L==="ar"?"rtl":"ltr";$("en").setAttribute("aria-pressed",L==="en");$("ar").setAttribute("aria-pressed",L==="ar");
+ $("ttl").textContent=t.ttl;$("demo").textContent=t.demo;for(const k of["chat","flow","feed","hour","top","csat","ins"])h2("h-"+k,t[k]);hero();flow();ps=[];feed();hours();
+ $("top").innerHTML=t.tp.map((n,i)=>`<div class="row"><span>${n}</span><b>${TPV[i]}%</b><i style="--v:${TPV[i]/31*100}%"></i></div>`).join("");
+ $("csn").textContent=t.csn;$("stars").innerHTML=ST.map((v,i)=>`<div class="star"><span>${5-i}</span><i style="--v:${v}%"></i><b>${v}%</b></div>`).join("");
+ $("ins").innerHTML=t.in.map((x,i)=>`<div class="ins"><svg viewBox="0 0 24 24" fill="none" stroke="#E3BE72" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[i]}</svg><div><b>${x[0]}</b><p>${x[1]}</p></div></div>`).join("");
+ const w=$("who");if(w.dataset.i)w.textContent=C[w.dataset.i].l[L==="ar"?1:0]}
+$("en").onclick=()=>{L="en";all()};$("ar").onclick=()=>{L="ar";all()};
+all();const ck=()=>$("clock").textContent=new Date().toLocaleTimeString("en-GB");ck();setInterval(ck,1000);
+setInterval(()=>{if((document.hidden||HOST.hidden))return;S.tot+=Math.random()<.6?1:2;S.now=Math.max(29,Math.min(46,S.now+Math.round(Math.random()*4-2)));S.sec=Math.max(1.7,Math.min(2.6,S.sec+(Math.random()-.5)*.2));S.sol=Math.max(90.8,Math.min(91.7,S.sol+(Math.random()-.5)*.1));hero();OUT.forEach((v,i)=>$("of"+i).textContent=nf(Math.round(S.tot*v/100)))},2200);
+setInterval(()=>{if((document.hidden||HOST.hidden))return;F.unshift(row(Math.floor(Math.random()*6),0));F.length=Math.min(F.length,12);feed()},7000);
+talk();if(!reduce)requestAnimationFrame(t=>{last=t;tick(t)});
+}
+function startCC(){window.mrCC=1;const HOST=document.getElementById("cc"),SR=HOST.attachShadow({mode:"open"});SR.append(document.getElementById("ccT").content.cloneNode(true));const RT=SR.querySelector(".rt"),$=i=>SR.getElementById(i);
+let L="en";const nf=n=>n.toLocaleString("en-US"),pad=n=>String(n).padStart(2,"0"),mm=s=>Math.floor(s/60)+":"+pad(s%60);
+const T={en:{ttl:"Contact center",demo:"Demo data",k:[["Everyone helped today","Mariam and the team together"],["Waiting now","people in line"],["Longest wait","right now"],["Answered in 20 seconds","goal 80%"],["Team online","of 24 on shift"]],
+ q:["Queues","live"],qh:["Queue","Waiting","Longest","Agents","Answered in 20 s"],qn:["Degree recognition","Application status","Scholarships","Institutions and licensing","Complaints"],
+ who:["Who answered, hour by hour","today"],leg:["Mariam","The team"],ag:["The team right now","9 of 21"],st:["Talking","Chatting","Available","Wrap-up","Break"],ch:["Channels","share solved by Mariam"],cn:["Phone 800511","Website chat","WhatsApp","Email"],by:v=>v+"% solved by Mariam",
+ al:["Needs attention","suggested by AI"],a:[["w","Complaints: longest wait is above 2 minutes","Move one agent from Application status, it's quiet."],["w","A caller sounds upset","Degree recognition, Omar K. The supervisor can listen in or help by chat."],["g","18 calls avoided in the last hour","Mariam answered these questions before people called."]]},
+ar:{ttl:"مركز الاتصال",demo:"بيانات تجريبية",k:[["من تمت خدمتهم اليوم","مريم والفريق معاً"],["في الانتظار الآن","أشخاص في الصف"],["أطول انتظار","الآن"],["تم الرد خلال 20 ثانية","الهدف 80%"],["الفريق المتصل","من 24 في المناوبة"]],
+ q:["قوائم الانتظار","مباشر"],qh:["القائمة","انتظار","الأطول","الموظفون","الرد خلال 20 ث"],qn:["معادلة الشهادات","حالة الطلبات","البعثات الدراسية","المؤسسات والتراخيص","الشكاوى"],
+ who:["من أجاب، ساعة بساعة","اليوم"],leg:["مريم","الفريق"],ag:["الفريق الآن","9 من 21"],st:["في مكالمة","في محادثة","متاح","ملاحظات","استراحة"],ch:["القنوات","نسبة ما حلّته مريم"],cn:["الهاتف 800511","دردشة الموقع","واتساب","البريد الإلكتروني"],by:v=>v+"% حلّتها مريم",
+ al:["يحتاج إلى انتباه","اقتراحات الذكاء الاصطناعي"],a:[["w","الشكاوى: أطول انتظار تجاوز دقيقتين","انقل موظفاً من قائمة حالة الطلبات، فهي هادئة الآن."],["w","متصل يبدو منزعجاً","معادلة الشهادات، عمر ك. يمكن للمشرف الاستماع أو المساعدة عبر الدردشة."],["g","تم تفادي 18 مكالمة في الساعة الأخيرة","أجابت مريم عن هذه الأسئلة قبل أن يتصل أصحابها."]]}};
+const NM=[["Aisha M.","عائشة م."],["Omar K.","عمر ك."],["Fatima S.","فاطمة س."],["Khalid R.","خالد ر."],["Noura H.","نورة ح."],["Yousef A.","يوسف أ."],["Reem B.","ريم ب."],["Saeed T.","سعيد ت."],["Hessa J.","حصة ج."]];
+const CO=["#E3BE72","#8FC7E8","#5FD39A","#C9B8F0","#8F8168"],Q=[{w:2,l:24,a:8,s:88},{w:0,l:0,a:4,s:94},{w:1,l:11,a:3,s:91},{w:0,l:0,a:3,s:96},{w:3,l:131,a:3,s:71}],AG=[[0,184],[0,421],[1,96],[2,12],[0,58],[3,31],[1,240],[2,45],[4,310]].map(([s,t])=>({s,t}));
+const MA=[14,10,6,5,7,14,42,104,171,214,238,229,205,183,162,146,131,118,127,148,156,117,71,36],HU=[0,0,0,0,0,0,0,18,41,52,55,50,46,44,38,24,9,0,0,0,0,0,0,0],CH=[[31,46],[44,91],[17,88],[8,62]];
+const h2=(i,a)=>$(i).innerHTML=a[0]+"<span>"+a[1]+"</span>";const now=()=>{const d=new Date(),h=d.getHours(),f=d.getMinutes()/60;return[MA,HU].reduce((s,a)=>s+a.slice(0,h).reduce((x,y)=>x+y,0)+a[h]*f,0)};let base=Math.round(now())+4;
+function kp(){const w=Q.reduce((s,q)=>s+q.w,0),l=Math.max(...Q.map(q=>q.w?q.l:0)),v=[nf(base),w,mm(l),"87%","21"];const h=$("hero");if(h.dataset.l!==L){h.dataset.l=L;h.innerHTML=T[L].k.map((k,i)=>`<div><div class="lab">${k[0]}</div><div class="big" id="k${i}"></div><div class="sub">${k[1]}</div></div>`).join("")}v.forEach((x,i)=>$("k"+i).textContent=x);$("k2").style.color=l>120?"#F0A24B":""}
+function qs(){const t=T[L];$("queues").innerHTML=`<div class="qh">${t.qh.map(x=>`<span>${x}</span>`).join("")}</div>`+Q.map((q,i)=>`<div class="qr"><b>${t.qn[i]}</b><span class="${q.w>2?"bad":""}">${q.w}</span><span class="${q.l>120&&q.w?"bad":""}">${q.w?mm(q.l):"–"}</span><span>${q.a}</span><div class="sl"><i style="--v:${q.s}%;--k:${q.s<80?"#F0A24B":"#5FD39A"}"></i><em>${q.s}%</em></div></div>`).join("")}
+function ags(){const t=T[L];$("ags").innerHTML=AG.map((a,i)=>{const n=NM[i][L==="ar"?1:0];return`<div class="a" style="--k:${CO[a.s]}"><i>${L==="ar"?n[0]:n.split(" ").map(x=>x[0]).join("")}</i><div><b>${n}</b><span>${t.st[a.s]} · ${mm(a.t)}</span></div></div>`}).join("")}
+function stack(){const ar=L==="ar",W=560,h0=new Date().getHours(),bw=(W-30)/17,X=i=>ar?W-15-(i+1)*bw:15+i*bw,k=170/300;let s="";for(let i=0;i<17;i++){const h=i+6,on=h<=h0,m=MA[h]*k,u=HU[h]*k,o=on?1:.22;s+=`<rect x="${X(i)+3}" y="${232-m}" width="${bw-6}" height="${m}" rx="4" fill="#E3BE72" opacity="${o}"/>`+(u?`<rect x="${X(i)+3}" y="${229-m-u}" width="${bw-6}" height="${u}" rx="4" fill="#8FC7E8" opacity="${o}"/>`:"")+(i%4===0?`<text x="${X(i)+bw/2}" y="254" text-anchor="middle" font-size="12.5" fill="#BCAA86">${pad(h)}:00</text>`:"")}
+ s+=T[L].leg.map((x,i)=>{const p=ar?W-15-i*110:15+i*110;return`<rect x="${ar?p-12:p}" y="6" width="12" height="12" rx="3" fill="${i?"#8FC7E8":"#E3BE72"}"/><text x="${ar?p-20:p+20}" y="17" ${ar?'direction="rtl"':""} font-size="13" fill="#FBF3E1">${x}</text>`}).join("");$("stack").innerHTML=s;$("stack").setAttribute("aria-label",T[L].who[0])}
+function all(){const t=T[L];RT.lang=L;RT.dir=L==="ar"?"rtl":"ltr";$("en").setAttribute("aria-pressed",L==="en");$("ar").setAttribute("aria-pressed",L==="ar");$("ttl").textContent=t.ttl;$("demo").textContent=t.demo;h2("h-q",t.q);h2("h-who",t.who);h2("h-ag",t.ag);h2("h-ch",t.ch);h2("h-al",t.al);kp();qs();ags();stack();
+ $("chs").innerHTML=t.cn.map((n,i)=>`<div class="ch"><span>${n}</span><b>${nf(Math.round(base*CH[i][0]/100))}</b><i><u style="width:${CH[i][1]}%;background:#E3BE72"></u><u style="width:${100-CH[i][1]}%;background:#8FC7E8"></u></i><small>${t.by(CH[i][1])}</small></div>`).join("");
+ $("als").innerHTML=t.a.map(a=>`<div class="al" style="--k:${a[0]==="w"?"#F0A24B":"#5FD39A"}"><i></i><div><b>${a[1]}</b><p>${a[2]}</p></div></div>`).join("")}
+$("en").onclick=()=>{L="en";all()};$("ar").onclick=()=>{L="ar";all()};all();
+const ck=()=>$("clock").textContent=new Date().toLocaleTimeString("en-GB");ck();let n=0;setInterval(()=>{ck();if(document.hidden||HOST.hidden)return;n++;AG.forEach((a,i)=>{a.t++;if(i===1)return;const lim=[380,520,40,45,900][a.s];if(a.t>lim&&Math.random()<.05){a.s=a.s<2?3:a.s===3?2:Math.random()<.6?0:1;a.t=0}});Q.forEach((q,i)=>{if(q.w)q.l++;if(Math.random()<.05){if(q.w&&(q.l>150||Math.random()<.6)){q.w--;q.l=q.w?Math.round(q.l*.45):0}else if(q.w<4)q.w++}});if(n%3===0)base++;kp();qs();ags()},1000);
+}
+</script>
+</body></html>
